@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * DevTrack Design Tokens — Insighta Dark Violet System
+ * Pure black canvas (#000000), crisp #121212 cards with 1px #232323 borders,
+ * 18px rounded cards, violet accent (#8b7cf6), and functional semantic pills.
+ */
+:root,
+html.dark {
+  --bg-canvas: #000000;
+  --bg-sidebar: #0a0a0a;
+  --bg-surface: #121212;
+  --bg-elevated: #1a1a1a;
+  --bg-muted: #262626;
+
+  --border-subtle: #232323;
+  --border-strong: #333333;
+  --border-focus: #8b7cf6;
+
+  --text-primary: #fafafa;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+
+  --accent-primary: #8b7cf6;
+  --accent-hover: #a594ff;
+  --accent-soft: rgba(139, 124, 246, 0.16);
+
+  --btn-primary-bg: #7b61ff;
+  --btn-primary-hover: #8b7cf6;
+  --btn-primary-fg: #ffffff;
+
+  --status-backlog: #737373;
+  --status-backlog-bg: rgba(115, 115, 115, 0.14);
+  --status-todo: #a3a3a3;
+  --status-todo-bg: rgba(163, 163, 163, 0.14);
+  --status-progress: #8b7cf6;
+  --status-progress-bg: rgba(139, 124, 246, 0.14);
+  --status-review: #f5b544;
+  --status-review-bg: rgba(245, 181, 68, 0.14);
+  --status-done: #4ade80;
+  --status-done-bg: rgba(74, 222, 128, 0.14);
+
+  --danger: #f0532d;
+  --danger-bg: rgba(240, 83, 45, 0.14);
+  --danger-border: rgba(240, 83, 45, 0.35);
+
+  --success-pill: #4ade80;
+  --success-pill-fg: #052e16;
+  --hatch-line: #2e2e2e;
+
+  color-scheme: dark;
+}
+
+html.light {
+  --bg-canvas: #f4f4f5;
+  --bg-sidebar: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f4f5;
+  --bg-muted: #e4e4e7;
+
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --border-focus: #7b61ff;
+
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+
+  --accent-primary: #7b61ff;
+  --accent-hover: #6a4ff0;
+  --accent-soft: rgba(123, 97, 255, 0.12);
+
+  --btn-primary-bg: #7b61ff;
+  --btn-primary-hover: #6a4ff0;
+  --btn-primary-fg: #ffffff;
+
+  --status-backlog: #71717a;
+  --status-backlog-bg: rgba(113, 113, 122, 0.12);
+  --status-todo: #52525b;
+  --status-todo-bg: rgba(82, 82, 91, 0.12);
+  --status-progress: #7b61ff;
+  --status-progress-bg: rgba(123, 97, 255, 0.12);
+  --status-review: #d97706;
+  --status-review-bg: rgba(217, 119, 6, 0.12);
+  --status-done: #16a34a;
+  --status-done-bg: rgba(22, 163, 74, 0.12);
+
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.1);
+  --danger-border: rgba(220, 38, 38, 0.3);
+
+  --success-pill: #4ade80;
+  --success-pill-fg: #052e16;
+  --hatch-line: #d4d4d8;
+
+  color-scheme: light;
+}
+
+* {
+  border-color: var(--border-subtle);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.bg-hatch {
+  background-image: repeating-linear-gradient(135deg, var(--hatch-line) 0 2px, transparent 2px 6px);
+  background-color: var(--bg-elevated);
+}
+
+.glow-violet {
+  box-shadow: 0 0 24px rgba(139, 124, 246, 0.35);
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes dt-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes dt-signal-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-dt-float {
+  animation: dt-float 5.5s ease-in-out infinite;
+}
+
+.animate-dt-signal {
+  animation: dt-signal-dash 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dt-float,
+  .animate-dt-signal {
+    animation: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}

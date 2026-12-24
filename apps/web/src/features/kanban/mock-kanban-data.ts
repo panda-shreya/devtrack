@@ -1,0 +1,205 @@
+import type { IssueStatus } from "@devtrack/shared";
+import type { ColumnConfig, KanbanIssue, KanbanProjectMeta } from "./types";
+
+/**
+ * Isolated Week 1 prototype data for /projects Kanban board.
+ * Replaced in Week 3 (Day 18) by PostgreSQL-backed issues and transactional
+ * column position persistence via Express REST + Socket.IO.
+ */
+
+export const KANBAN_COLUMNS: readonly ColumnConfig[] = [
+  {
+    id: "BACKLOG",
+    label: "Backlog",
+    headerBgClass: "bg-[var(--status-backlog-bg)] border-border-subtle",
+    dotColorClass: "bg-status-backlog",
+  },
+  {
+    id: "TODO",
+    label: "To do",
+    headerBgClass: "bg-[var(--status-todo-bg)] border-border-subtle",
+    dotColorClass: "bg-status-todo",
+  },
+  {
+    id: "IN_PROGRESS",
+    label: "In Progress",
+    headerBgClass: "bg-[var(--status-progress-bg)] border-status-progress/25",
+    dotColorClass: "bg-status-progress",
+  },
+  {
+    id: "IN_REVIEW",
+    label: "Review",
+    headerBgClass: "bg-[var(--status-review-bg)] border-status-review/25",
+    dotColorClass: "bg-status-review",
+  },
+  {
+    id: "DONE",
+    label: "Completed",
+    headerBgClass: "bg-[var(--status-done-bg)] border-status-done/25",
+    dotColorClass: "bg-status-done",
+  },
+];
+
+export const MOCK_PROJECT_META: KanbanProjectMeta = {
+  id: "proj-dev",
+  key: "DEV",
+  name: "Platform Core",
+  healthLabel: "On track",
+  timeline: "Nov 18, 2026 - Dec 22, 2026",
+  members: [
+    { id: "u-1", name: "Shrey Dev" },
+    { id: "u-2", name: "Ananya Rao" },
+    { id: "u-3", name: "Maya Lin" },
+    { id: "u-4", name: "Rahul Verma" },
+    { id: "u-5", name: "Alex Chen" },
+  ],
+};
+
+export const INITIAL_KANBAN_ISSUES: readonly KanbanIssue[] = [
+  {
+    id: "issue-101",
+    key: "DEV-101",
+    title: "Design composite workspace FK constraints",
+    description:
+      "Prevent cross-workspace ProjectMember and Issue assignments at the PostgreSQL layer.",
+    status: "BACKLOG",
+    priority: "MEDIUM",
+    category: "Database",
+    dueLabel: "Dec 18",
+    isOverdue: false,
+    subtasksDone: 1,
+    subtasksTotal: 4,
+    commentsCount: 2,
+    attachmentsCount: 1,
+    assignees: [{ id: "u-1", name: "Shrey Dev" }],
+  },
+  {
+    id: "issue-102",
+    key: "DEV-102",
+    title: "Configure BullMQ retry backoff policy",
+    description: "Add exponential backoff and dead-letter logging for AI embedding jobs.",
+    status: "BACKLOG",
+    priority: "LOW",
+    category: "Infrastructure",
+    dueLabel: "Dec 21",
+    isOverdue: false,
+    subtasksDone: 0,
+    subtasksTotal: 3,
+    commentsCount: 1,
+    attachmentsCount: 0,
+    assignees: [{ id: "u-4", name: "Rahul Verma" }],
+  },
+  {
+    id: "issue-103",
+    key: "DEV-103",
+    title: "Implement optimistic Kanban column rollback",
+    description: "Restore previous column state and show error banner if PATCH /move fails.",
+    status: "TODO",
+    priority: "HIGH",
+    category: "Frontend",
+    dueLabel: "Today",
+    isOverdue: false,
+    subtasksDone: 1,
+    subtasksTotal: 3,
+    commentsCount: 4,
+    attachmentsCount: 2,
+    assignees: [
+      { id: "u-3", name: "Maya Lin" },
+      { id: "u-1", name: "Shrey Dev" },
+    ],
+  },
+  {
+    id: "issue-104",
+    key: "DEV-104",
+    title: "Add Zod request validation middleware",
+    description:
+      "Strip unknown request fields and emit structured field-level VALIDATION_ERROR details.",
+    status: "TODO",
+    priority: "MEDIUM",
+    category: "API",
+    dueLabel: "Dec 14",
+    isOverdue: false,
+    subtasksDone: 2,
+    subtasksTotal: 4,
+    commentsCount: 3,
+    attachmentsCount: 0,
+    assignees: [{ id: "u-2", name: "Ananya Rao" }],
+  },
+  {
+    id: "issue-105",
+    key: "DEV-105",
+    title: "Enforce refresh-token family revocation",
+    description: "Hash refresh tokens with SHA-256 and revoke token families on replay detection.",
+    status: "IN_PROGRESS",
+    priority: "URGENT",
+    category: "Security",
+    dueLabel: "2d overdue",
+    isOverdue: true,
+    subtasksDone: 3,
+    subtasksTotal: 4,
+    commentsCount: 6,
+    attachmentsCount: 1,
+    assignees: [
+      { id: "u-2", name: "Ananya Rao" },
+      { id: "u-1", name: "Shrey Dev" },
+      { id: "u-5", name: "Alex Chen" },
+    ],
+  },
+  {
+    id: "issue-106",
+    key: "DEV-106",
+    title: "Build FastAPI structured bug triage schema",
+    description: "Return validated title, category, severity, and reproduction steps via Pydantic.",
+    status: "IN_PROGRESS",
+    priority: "HIGH",
+    category: "Backend",
+    dueLabel: "Dec 13",
+    isOverdue: false,
+    subtasksDone: 2,
+    subtasksTotal: 5,
+    commentsCount: 2,
+    attachmentsCount: 1,
+    assignees: [{ id: "u-4", name: "Rahul Verma" }],
+  },
+  {
+    id: "issue-107",
+    key: "DEV-107",
+    title: "Authorize Socket.IO workspace room joins",
+    description:
+      "Verify JWT handshake and workspace membership before subscribing sockets to rooms.",
+    status: "IN_REVIEW",
+    priority: "HIGH",
+    category: "Security",
+    dueLabel: "1d overdue",
+    isOverdue: true,
+    subtasksDone: 4,
+    subtasksTotal: 4,
+    commentsCount: 5,
+    attachmentsCount: 2,
+    assignees: [
+      { id: "u-1", name: "Shrey Dev" },
+      { id: "u-2", name: "Ananya Rao" },
+    ],
+  },
+  {
+    id: "issue-108",
+    key: "DEV-108",
+    title: "Ship Obsidian Graphite design tokens",
+    description: "Standardize dark/light CSS variables, badges, avatars, and modal primitives.",
+    status: "DONE",
+    priority: "MEDIUM",
+    category: "UI/UX",
+    dueLabel: "Dec 08",
+    isOverdue: false,
+    subtasksDone: 5,
+    subtasksTotal: 5,
+    commentsCount: 4,
+    attachmentsCount: 3,
+    assignees: [
+      { id: "u-3", name: "Maya Lin" },
+      { id: "u-5", name: "Alex Chen" },
+    ],
+  },
+];
+
+export const COLUMN_IDS: ReadonlySet<IssueStatus> = new Set(KANBAN_COLUMNS.map((col) => col.id));

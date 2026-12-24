@@ -1,0 +1,32 @@
+# Git & editor artifacts
+.git
+.gitignore
+.github
+.vscode
+docs
+README.md
+
+# Dependencies & virtual environments
+node_modules
+**/node_modules
+services/ai/.venv
+**/.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+
+# Build outputs & caches
+.next
+**/.next
+dist
+**/dist
+.turbo
+
+# Test & local runtime state
+playwright-report
+test-results
+coverage
+**/.storage
+.env
+.env.*
+!.env.example
