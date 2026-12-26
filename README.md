@@ -1,220 +1,126 @@
-# DevTrack — AI-Powered Developer Collaboration Platform
+# DevTrack
 
-**DevTrack** is a full-stack developer collaboration, issue tracking, and engineering delivery intelligence platform combining structured project workflows with human-reviewed AI triage, semantic duplicate detection, real-time collaboration, and DORA metrics.
+An AI-powered developer collaboration, issue tracking, and engineering delivery platform.
 
-> **Live Frontend & Interactive Sandbox:** [devtrack-tawny.vercel.app](https://devtrack-tawny.vercel.app/) · [Launch Interactive Demo (`/demo`)](https://devtrack-tawny.vercel.app/demo)  
-> _The landing page and `/demo` workspace sandbox run directly in the browser with no sign-up required. Connecting the Express backend (`apps/api`) and FastAPI AI service (`services/ai`) unlocks PostgreSQL persistence, Redis + BullMQ workers, Socket.IO collaboration, and live Gemini + pgvector inference._
-
-[Architecture](docs/architecture.md) · [Database Design](docs/database-design.md) · [API Documentation](docs/api-documentation.md) · [Cloud Deployment Guide](docs/day-41-deployment.md) · [Demo & Interview Guide](docs/day-42-portfolio-and-demo-script.md)
+DevTrack combines structured project management, real-time Kanban collaboration, human-reviewed AI bug triage, semantic duplicate detection, workload analytics, and DORA deployment telemetry in one unified workspace.
 
 ---
 
-## Product Tour & Screenshots
+## Product Showcase
 
-### 1. Landing Experience & Interactive 3D Product Constellation
+### 1. Landing & Interactive 3D Product Constellation
 
-Visitors can explore DevTrack's core workflows immediately from the landing page via an interactive draggable 3D Product Constellation (`SHIP`, `TRIAGE`, `DUPES`, `BOARD`, `TEAMS`, `DORA`, `HEALTH`, `LIVE`, `ASK AI`) paired with a live capability inspector, before launching the interactive sandbox or signing in.
+Explore DevTrack's core workflows directly from the landing page using an interactive 3D constellation and capability inspector before opening the workspace sandbox or signing in.
 
 ![DevTrack Landing Hero and 3D Product Constellation](docs/screenshots/01-landing-hero.png)
 
----
-
 ### 2. Executive Delivery Overview
 
-The overview workspace surfaces open, completed, and overdue issue counts, **Delivery Velocity** (`Completed` vs `Opened` over time), **AI Delivery Health** (`Throughput` vs `Risk index` with SLA drift warnings), and a **Team Activity Heatmap** across day/night/evening windows.
+Track open, completed, and overdue issues alongside Delivery Velocity trends, AI Delivery Health scores, and a Team Activity Heatmap.
 
 ![DevTrack Executive Overview Dashboard](docs/screenshots/02-demo-overview.png)
 
----
+### 3. Kanban Board
 
-### 3. Kanban Board with Quick-Add, Search & Priority Filters
-
-Engineering teams track work across five workflow stages (**Backlog**, **To do**, **In Progress**, **Review**, **Completed**) with drag-and-drop status transitions, optimistic UI updates with error recovery, quick issue creation, search, and priority filtering (`URGENT`, `HIGH`, `MEDIUM`, `LOW`).
+Manage issues across **Backlog**, **To do**, **In Progress**, **Review**, and **Completed** with drag-and-drop transitions, quick issue creation, search, and priority filters.
 
 ![DevTrack Kanban Board](docs/screenshots/03-demo-kanban.png)
 
----
+### 4. AI Bug Triage & Duplicate Detection
 
-### 4. AI Bug Triage & Semantic Duplicate Detection (Human-in-the-Loop)
-
-Unstructured bug reports are transformed into structured issue drafts—extracting title, issue type, engineering category (`AUTHENTICATION`, `BACKEND`, `API`, `SECURITY`, etc.), severity, priority, reproduction steps, and expected vs actual behavior—alongside **pgvector cosine-similarity duplicate alerts** (`0.89` similarity match). Nothing is auto-merged or saved without explicit engineer review (`Approve & Add`).
+Convert unstructured bug reports into structured issue drafts with suggested category, priority, severity, reproduction steps, and semantic duplicate alerts—requiring explicit human approval before saving.
 
 ![DevTrack AI Bug Triage and Duplicate Detection](docs/screenshots/04-demo-ai-triage.png)
 
----
+### 5. Engineering Analytics & Workload Distribution
 
-### 5. Engineering Analytics & Workload Imbalance Detection
-
-Database-backed sprint analytics track **Issue Completion Trends** (`Created` vs `Completed` and net burn) alongside **Developer Workload Distribution**, automatically flagging assignees carrying disproportionate open or overdue loads relative to the team average.
+Monitor issue completion trends and spot workload imbalances across engineers automatically.
 
 ![DevTrack Engineering Analytics and Workload Distribution](docs/screenshots/05-demo-analytics.png)
 
----
+### 6. DORA Metrics Telemetry
 
-### 6. DORA Metrics & Deployment Telemetry
-
-Delivery performance is measured strictly from dedicated **`DeploymentEvent` records**—never conflated with issue completion dates—tracking **Deployment Frequency**, **Lead Time for Changes**, **Change Failure Rate**, and **Failed Deployment Recovery Time**, with support for manual simulation and GitHub Actions webhooks.
+Track **Deployment Frequency**, **Lead Time for Changes**, **Change Failure Rate**, and **Failed Deployment Recovery Time** from real deployment events.
 
 ![DevTrack DORA Metrics Telemetry](docs/screenshots/06-demo-dora.png)
 
 ---
 
-## Core Engineering Highlights
+## Key Features
 
-| Domain                             | Implemented Capabilities                                                                                                                                                                                                                                    |
-| :--------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Authentication & Multi-Tenancy** | `bcrypt` password hashing, JWT access tokens, HTTP-only rotating refresh tokens, server-side session revocation, and strict `ADMIN` / `MANAGER` / `DEVELOPER` workspace isolation                                                                           |
-| **Project & Issue Workflows**      | Workspace invitations, project archiving, issue CRUD, key-based identifiers, comments, activity audit logs, S3-compatible signed attachment uploads/downloads, and read/unread notifications                                                                |
-| **Real-Time Collaboration**        | Authenticated Socket.IO connections authorizing workspace membership before joining rooms, broadcasting issue updates, Kanban moves, comments, and notifications                                                                                            |
-| **Async Queues & Caching**         | Redis cache-aside invalidation for dashboard/analytics queries + BullMQ queues (`ai-analysis`, `embeddings`, `summarization`, `notifications`, `weekly-summary`) with exponential backoff and concurrency control                                           |
-| **AI Microservice**                | Python FastAPI service validating strict Pydantic schemas with Gemini (`gemini-3.5-flash-lite` & `gemini-embedding-001`), PostgreSQL `pgvector` similarity search, discussion summarization, and project Q&A grounded strictly in authorized workspace data |
+- **Workspaces & RBAC:** Multi-tenant workspaces with `ADMIN`, `MANAGER`, and `DEVELOPER` role enforcement, JWT access tokens, and HTTP-only refresh cookies.
+- **Projects & Issues:** Issue tracking, comments, activity history, S3-compatible attachments, and notifications.
+- **Real-Time & Async Jobs:** Socket.IO live workspace updates, Redis caching, and BullMQ background queues.
+- **AI Microservice:** FastAPI service integrating Gemini for structured bug triage, categorization, discussion summaries, project Q&A, and `pgvector` duplicate detection.
 
 ---
 
-## System Architecture
+## Tech Stack
 
-```mermaid
-flowchart LR
-  User["Browser (Next.js App Router)"] -->|HTTPS REST & Auth Cookies| API["Express API (apps/api)"]
-  User -->|Authenticated WebSocket| Socket["Socket.IO Server (apps/api)"]
-  API -->|Prisma ORM| PG[("PostgreSQL 16 + pgvector")]
-  API -->|Cache & Queues| Redis[("Redis + BullMQ")]
-  API -->|Internal Secret Auth| AI["FastAPI AI Service (services/ai)"]
-  Worker["BullMQ Worker Process"] -->|Consume Jobs| Redis
-  Worker -->|Async AI Requests| AI
-  Worker -->|Persist Embeddings & Summaries| PG
-  AI -->|Read Workspace Vectors| PG
-  AI -->|Structured Output & Embeddings| LLM["Google Gemini API"]
-  API -->|Signed Upload / Download URLs| S3[("S3-Compatible Storage")]
-```
+- **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS, TanStack Query, `@dnd-kit`, Recharts, Socket.IO Client
+- **Backend:** Node.js, Express, TypeScript, Prisma ORM, PostgreSQL 16 (`pgvector`), Redis, BullMQ, Socket.IO
+- **AI Service:** Python, FastAPI, Pydantic, Google Gemini API
 
 ---
 
-## Technology Stack
-
-- **Frontend (`apps/web`)**: Next.js (App Router), React, TypeScript (strict), Tailwind CSS, Lucide Icons, TanStack Query, React Hook Form + Zod, `@dnd-kit`, Recharts, Socket.IO Client
-- **Backend (`apps/api`)**: Node.js, Express 5, TypeScript, Prisma ORM, PostgreSQL 16, Zod, JWT + `bcryptjs` + HTTP-only Refresh Cookies, Redis (`ioredis`), BullMQ, Socket.IO
-- **AI Microservice (`services/ai`)**: Python 3.12, FastAPI, Pydantic v2, `httpx` (Google Gemini REST integration), `pytest`
-- **Shared Package (`packages/shared`)**: Shared TypeScript contracts, enums, and Zod schemas across frontend and backend
-- **Infrastructure & CI**: Docker, multi-service Docker Compose, GitHub Actions CI (`ci.yml`), Vercel + Render/Railway + Neon + Upstash + Supabase S3 deployment support
-
----
-
-## Repository Structure
+## Project Structure
 
 ```text
 devtrack/
 ├── apps/
-│   ├── web/                  # Next.js App Router UI, /demo sandbox, Kanban, Analytics & DORA
-│   └── api/                  # Express REST API, Prisma schema & migrations, Socket.IO, BullMQ workers
+│   ├── web/         # Next.js frontend
+│   └── api/         # Express API, Prisma schema & BullMQ worker
 ├── services/
-│   └── ai/                   # Python FastAPI service for Gemini triage, summaries & pgvector search
+│   └── ai/          # Python FastAPI AI service
 ├── packages/
-│   └── shared/               # Shared Zod schemas, RBAC roles, enums & TypeScript types
-├── docs/
-│   ├── screenshots/          # Product UI screenshots referenced in README
-│   ├── architecture.md       # System boundaries, data flows & ADRs
-│   ├── database-design.md    # Normalized ER schema, indexes & multi-tenant constraints
-│   ├── api-documentation.md  # REST, Auth, Socket.IO & webhook reference
-│   ├── day-41-deployment.md  # Cloud deployment runbook
-│   └── day-42-portfolio-and-demo-script.md
-├── infrastructure/
-│   └── docker/               # Service Dockerfiles & container configuration
-├── .github/workflows/        # CI pipeline (lint, typecheck, unit/integration tests, builds)
-├── docker-compose.yml        # Local full-stack container orchestration
-├── .env.example              # Local environment template
-└── .env.production.example   # Production environment checklist
+│   └── shared/      # Shared schemas and TypeScript types
+└── docker-compose.yml
 ```
 
 ---
 
-## Getting Started
+## Quick Start
 
-### Prerequisites
-
-- **Node.js** 22+ and **pnpm** 9+
-- **Python** 3.12+ (for local AI service runs)
-- **Docker Desktop** (for running PostgreSQL `pgvector`, Redis, and full-stack Compose locally)
-
-### Option A — Full Stack via Docker Compose
+### Docker Compose
 
 ```bash
 cp .env.example .env
-# Add your GEMINI_API_KEY in .env (and review generated secrets)
-
 docker compose up --build
 ```
 
-Services start on:
-
-- Frontend: `http://localhost:3000`
-- Backend API: `http://localhost:4000` (`/api/health`)
-- AI Service: `http://localhost:8000` (`/health`)
-
-### Option B — Local Development
-
-1. **Install workspace dependencies:**
+### Local Development
 
 ```bash
 pnpm install
 cp .env.example .env
-```
 
-2. **Start PostgreSQL (`pgvector`) and Redis, then run database migrations:**
-
-```bash
+# Start Postgres & Redis and apply migrations
 docker compose up -d postgres redis
 pnpm --filter @devtrack/api db:migrate:deploy
-```
 
-3. **Start the AI microservice (`services/ai`):**
-
-```bash
-cd services/ai
-python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1 | macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-4. **Start the API, BullMQ worker, and Next.js frontend (in separate terminals from the repo root):**
-
-```bash
+# Start services in separate terminals
 pnpm dev:api
 pnpm --filter @devtrack/api worker:dev
 pnpm dev:web
 ```
 
----
-
-## Verification & Quality Gates
-
-Run workspace formatting, linting, static type checking, and automated tests:
+Start the Python AI service:
 
 ```bash
-pnpm format:check
-pnpm lint
-pnpm typecheck
-
-# Backend unit & integration tests (Auth, RBAC, Workspace Isolation, CRUD, BullMQ, Sockets)
-pnpm --filter @devtrack/api test
-
-# Frontend unit & component tests
-pnpm --filter @devtrack/web test
-
-# Python AI microservice tests (services/ai)
-pytest
-
-# End-to-end Playwright suite (requires running dev servers)
-pnpm --filter @devtrack/web test:e2e
+cd services/ai
+python -m venv .venv
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
 ```
 
 ---
 
-## Documentation & Deployment
+## Tests & Checks
 
-- **Architecture & ADRs:** [`docs/architecture.md`](docs/architecture.md)
-- **ER Diagram & Indexing Strategy:** [`docs/database-design.md`](docs/database-design.md)
-- **REST & Socket API Reference:** [`docs/api-documentation.md`](docs/api-documentation.md)
-- **Cloud Deployment Runbook (Vercel + Docker Host + Neon + Upstash + S3):** [`docs/day-41-deployment.md`](docs/day-41-deployment.md)
-- **Demo Walkthrough & Interview Talking Points:** [`docs/day-42-portfolio-and-demo-script.md`](docs/day-42-portfolio-and-demo-script.md)
+```bash
+pnpm lint
+pnpm typecheck
+pnpm --filter @devtrack/api test
+pnpm --filter @devtrack/web test
+pytest
+```
