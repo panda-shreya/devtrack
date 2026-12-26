@@ -249,7 +249,7 @@ export function CreateIssueModal({
               >
                 {projects.map((project) => (
                   <option key={project.id} value={project.id}>
-                    {project.key} — {project.name}
+                    {project.key}: {project.name}
                   </option>
                 ))}
               </select>

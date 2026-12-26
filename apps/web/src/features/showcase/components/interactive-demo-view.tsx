@@ -480,7 +480,7 @@ export function InteractiveDemoView() {
             </div>
             <p className="text-[11px] text-txt-muted">
               Click through live dashboards, move Kanban cards, test AI bug structuring, and
-              simulate DORA releases — or sign in for PostgreSQL + Redis + Socket.IO persistence.
+              simulate DORA releases, or sign in for PostgreSQL + Redis + Socket.IO persistence.
             </p>
           </div>
 
@@ -836,7 +836,7 @@ export function InteractiveDemoView() {
                 developers={DEMO_WORKLOAD}
                 averageOpenPerDeveloper={3.8}
                 imbalanceDetected
-                imbalanceSummary="Ananya Rao holds 6 open issues (2 overdue) vs team average 3.8 — rebalance 1-2 items."
+                imbalanceSummary="Ananya Rao holds 6 open issues (2 overdue) vs team average 3.8. Rebalance 1-2 items."
               />
             </div>
           </div>

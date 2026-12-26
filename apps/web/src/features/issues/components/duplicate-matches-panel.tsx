@@ -112,8 +112,8 @@ export function DuplicateMatchesPanel({
       </ul>
 
       <p className="text-[10px] text-txt-muted">
-        Review manually before closing or linking — DevTrack never auto-merges issues from
-        similarity scores alone.
+        Review manually before closing or linking. DevTrack never auto-merges issues from similarity
+        scores alone.
       </p>
     </div>
   );

@@ -28,7 +28,7 @@ Manage issues across **Backlog**, **To do**, **In Progress**, **Review**, and **
 
 ### 4. AI Bug Triage & Duplicate Detection
 
-Convert unstructured bug reports into structured issue drafts with suggested category, priority, severity, reproduction steps, and semantic duplicate alerts—requiring explicit human approval before saving.
+Convert unstructured bug reports into structured issue drafts with suggested category, priority, severity, reproduction steps, and semantic duplicate alerts, requiring explicit human approval before saving.
 
 ![DevTrack AI Bug Triage and Duplicate Detection](docs/screenshots/04-demo-ai-triage.png)
 

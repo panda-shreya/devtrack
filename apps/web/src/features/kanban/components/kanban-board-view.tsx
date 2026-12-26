@@ -389,7 +389,7 @@ export function KanbanBoardView({
             <option value="ALL">All projects</option>
             {activeProjects.map((project) => (
               <option key={project.id} value={project.id}>
-                {project.key} — {project.name}
+                {project.key}: {project.name}
               </option>
             ))}
           </select>

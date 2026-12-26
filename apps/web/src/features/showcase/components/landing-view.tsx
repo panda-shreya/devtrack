@@ -51,7 +51,7 @@ const AI_PRESETS = [
     category: "PERFORMANCE",
     severity: "HIGH",
     priority: "HIGH" as const,
-    duplicate: "Unique issue — ready to save",
+    duplicate: "Unique issue, ready to save",
   },
 ] as const;
 
@@ -94,7 +94,7 @@ const WORKFLOW_STEPS = [
     step: "01",
     title: "Capture & Triage",
     summary:
-      "Convert messy bug reports into clear, categorized issues with reproduction steps and duplicate alerts — reviewed by humans before saving.",
+      "Convert messy bug reports into clear, categorized issues with reproduction steps and duplicate alerts, reviewed by humans before saving.",
     href: "/demo?tab=ai",
   },
   {
@@ -155,7 +155,7 @@ export function LandingView() {
               <p className="mx-auto max-w-2xl text-sm leading-relaxed text-txt-secondary sm:text-base">
                 Turn raw bug reports into structured, duplicate-checked issues, coordinate sprints
                 on live Kanban boards, catch team bottlenecks early, and measure real shipping
-                performance — all in one focused workspace.
+                performance, all in one focused workspace.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -499,7 +499,7 @@ export function LandingView() {
             </h2>
             <p className="max-w-xl text-sm text-txt-secondary">
               Test live Kanban boards, AI bug structuring, project analytics, and DORA metrics
-              immediately — or create a workspace to invite your engineers.
+              immediately, or create a workspace to invite your engineers.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
               <Link

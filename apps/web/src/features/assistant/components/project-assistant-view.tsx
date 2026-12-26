@@ -181,7 +181,7 @@ export function ProjectAssistantView() {
                         <option value="">All workspace projects</option>
                         {projects.map((p) => (
                           <option key={p.id} value={p.id}>
-                            {p.key} — {p.name}
+                            {p.key}: {p.name}
                           </option>
                         ))}
                       </select>

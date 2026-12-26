@@ -153,7 +153,7 @@ export function ProjectManagementModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={project ? `${project.key} — ${project.name}` : "Project Overview"}
+      title={project ? `${project.key}: ${project.name}` : "Project Overview"}
       description="Inspect live PostgreSQL issue statistics, edit metadata, or manage project members."
       maxWidthClass="max-w-2xl"
       footer={

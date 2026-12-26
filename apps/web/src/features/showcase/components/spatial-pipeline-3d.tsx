@@ -109,7 +109,7 @@ const TOPOLOGY_NODES: TopologyNodeSpec[] = [
     pillar: "Grounded Answers",
     capability: "Blockers · Priorities · Risks",
     summary:
-      "Ask which tasks are urgent, why a sprint is slipping, or what to prioritize this week — grounded strictly in real project data.",
+      "Ask which tasks are urgent, why a sprint is slipping, or what to prioritize this week, grounded strictly in real project data.",
     accent: "#f5b544",
     demoHref: "/demo?tab=ai",
     pos: [58, 122, -46],

@@ -117,7 +117,7 @@ export function RecordDeploymentModal({
               <option value="">Select project...</option>
               {projects.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.key} — {p.name}
+                  {p.key}: {p.name}
                 </option>
               ))}
             </select>
@@ -194,7 +194,7 @@ export function RecordDeploymentModal({
         {selectedStatus !== "SUCCESS" ? (
           <div className="space-y-1.5">
             <label className="text-xs font-medium text-txt-secondary">
-              Recovered At (optional — leave blank if incident is still open)
+              Recovered At (optional, leave blank if incident is still open)
             </label>
             <input
               type="datetime-local"

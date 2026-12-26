@@ -6,7 +6,7 @@ import { AppProviders } from "@/providers/app-providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DevTrack — Developer Collaboration Platform",
+  title: "DevTrack | Developer Collaboration Platform",
   description:
     "AI-powered developer collaboration, issue tracking, and engineering delivery platform.",
 };

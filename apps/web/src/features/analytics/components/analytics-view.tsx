@@ -188,7 +188,7 @@ export function AnalyticsView() {
             <option value="">All workspace projects</option>
             {projects.map((project) => (
               <option key={project.id} value={project.id}>
-                {project.key} — {project.name}
+                {project.key}: {project.name}
               </option>
             ))}
           </select>
@@ -331,9 +331,9 @@ export function AnalyticsView() {
         <div className="flex items-center gap-2.5 text-xs text-txt-secondary">
           <Rocket className="h-4 w-4 text-accent-hover" />
           <span>
-            <strong className="font-medium text-txt-primary">DORA Delivery Metrics</strong> —
-            inspect Deployment Frequency, Lead Time for Changes, Change Failure Rate, and Recovery
-            Time from real <code className="font-mono">DeploymentEvent</code> records.
+            <strong className="font-medium text-txt-primary">DORA Delivery Metrics:</strong> inspect
+            Deployment Frequency, Lead Time for Changes, Change Failure Rate, and Recovery Time from
+            real <code className="font-mono">DeploymentEvent</code> records.
           </span>
         </div>
         <Button variant="secondary" size="sm" onClick={() => setSection("dora")}>
