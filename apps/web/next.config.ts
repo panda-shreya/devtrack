@@ -3,10 +3,15 @@ import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const useStandalone = process.env.NEXT_OUTPUT_STANDALONE === "true";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
-  outputFileTracingRoot: path.resolve(__dirname, "../.."),
+  ...(useStandalone
+    ? {
+        output: "standalone" as const,
+        outputFileTracingRoot: path.resolve(__dirname, "../.."),
+      }
+    : {}),
   transpilePackages: ["@devtrack/shared"],
 };
 

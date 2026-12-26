@@ -187,10 +187,11 @@ class HttpEmbeddingClient:
         model_name = self._settings.embedding_model.strip()
         if not model_name.startswith("models/"):
             model_name = f"models/{model_name}"
-        url = (
-            f"https://generativelanguage.googleapis.com/v1beta/{model_name}:batchEmbedContents"
-            f"?key={self._settings.llm_api_key or ''}"
-        )
+        url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:batchEmbedContents"
+        headers = {
+            "Content-Type": "application/json",
+            "x-goog-api-key": self._settings.llm_api_key or "",
+        }
         payload = {
             "requests": [
                 {
@@ -201,7 +202,7 @@ class HttpEmbeddingClient:
                 for text in texts
             ]
         }
-        response = await client.post(url, json=payload)
+        response = await client.post(url, headers=headers, json=payload)
         self._raise_for_upstream_status(response)
         embeddings = response.json().get("embeddings") or []
         if len(embeddings) != len(texts):

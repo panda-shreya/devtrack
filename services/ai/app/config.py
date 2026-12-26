@@ -25,9 +25,9 @@ class Settings(BaseModel):
     llm_provider: Literal["gemini", "openai"] = "gemini"
     llm_api_key: str | None = None
     llm_base_url: str | None = None
-    llm_model: str = Field(default="gemini-2.5-flash", min_length=1)
+    llm_model: str = Field(default="gemini-3.5-flash-lite", min_length=1)
     llm_max_retries: int = Field(default=2, ge=0, le=5)
-    embedding_model: str = Field(default="text-embedding-004", min_length=1)
+    embedding_model: str = Field(default="gemini-embedding-001", min_length=1)
     embedding_dimensions: int = Field(default=768, ge=64, le=4096)
     request_timeout_seconds: int = Field(default=30, ge=5, le=120)
     database_url: str | None = None
@@ -64,9 +64,9 @@ def load_settings_from_env() -> Settings:
         llm_provider=provider,  # type: ignore[arg-type]
         llm_api_key=os.getenv("LLM_API_KEY") or None,
         llm_base_url=os.getenv("LLM_BASE_URL") or None,
-        llm_model=os.getenv("LLM_MODEL", "gemini-2.5-flash"),
+        llm_model=os.getenv("LLM_MODEL", "gemini-3.5-flash-lite"),
         llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "2")),
-        embedding_model=os.getenv("EMBEDDING_MODEL", "text-embedding-004"),
+        embedding_model=os.getenv("EMBEDDING_MODEL", "gemini-embedding-001"),
         embedding_dimensions=int(os.getenv("EMBEDDING_DIMENSIONS", "768")),
         request_timeout_seconds=int(os.getenv("REQUEST_TIMEOUT_SECONDS", "30")),
         database_url=os.getenv("DATABASE_URL") or None,
