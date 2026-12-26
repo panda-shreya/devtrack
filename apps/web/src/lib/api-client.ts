@@ -1,7 +1,19 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
 import type { ApiErrorEnvelope, ApiSuccessEnvelope, AuthSessionDto } from "./types";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
+const EXPLICIT_API_URL = process.env.NEXT_PUBLIC_API_URL?.trim();
+const API_BASE_URL = EXPLICIT_API_URL || "http://localhost:4000/api/v1";
+
+export function isBackendConfigured(): boolean {
+  if (EXPLICIT_API_URL) {
+    return true;
+  }
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    return host === "localhost" || host === "127.0.0.1";
+  }
+  return false;
+}
 
 export function resolveBackendUrl(pathOrUrl: string): string {
   if (/^https?:\/\//i.test(pathOrUrl)) {
@@ -45,6 +57,10 @@ export const apiClient = axios.create({
  * Attempts a single coalesced session refresh using the HttpOnly refresh cookie.
  */
 export async function performTokenRefresh(): Promise<AuthSessionDto | null> {
+  if (!isBackendConfigured()) {
+    setAccessToken(null);
+    return null;
+  }
   try {
     const response = await axios.post<ApiSuccessEnvelope<AuthSessionDto>>(
       `${API_BASE_URL}/auth/refresh`,
@@ -114,7 +130,10 @@ export function getApiErrorMessage(
 ): string {
   if (axios.isAxiosError<ApiErrorEnvelope>(error)) {
     if (!error.response) {
-      return "Unable to reach the DevTrack API server. Verify the backend is running on port 4000.";
+      if (!isBackendConfigured()) {
+        return "This preview is running in frontend-only mode (no live API server connected). Explore the interactive sandbox at /demo, or configure NEXT_PUBLIC_API_URL.";
+      }
+      return "Unable to reach the DevTrack API server. Verify the backend is running and reachable.";
     }
     const envelope = error.response.data?.error;
     if (envelope) {

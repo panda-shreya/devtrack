@@ -4,7 +4,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { loginUser, logoutUser, registerUser } from "@/lib/api/auth.api";
-import { performTokenRefresh, setAccessToken, setUnauthorizedHandler } from "@/lib/api-client";
+import {
+  isBackendConfigured,
+  performTokenRefresh,
+  setAccessToken,
+  setUnauthorizedHandler,
+} from "@/lib/api-client";
 import type { LoginFormValues, RegisterFormValues } from "@/lib/schemas";
 import type { UserDto } from "@/lib/types";
 
@@ -89,12 +94,22 @@ export function AppProviders({ children }: Readonly<{ children: ReactNode }>) {
   }, []);
 
   const login = useCallback(async (values: LoginFormValues) => {
+    if (!isBackendConfigured()) {
+      throw new Error(
+        "This preview is running in frontend-only mode (no live API connected). Try /demo for the interactive workspace.",
+      );
+    }
     const session = await loginUser(values);
     setUser(session.user);
     setStatus("authenticated");
   }, []);
 
   const register = useCallback(async (values: RegisterFormValues) => {
+    if (!isBackendConfigured()) {
+      throw new Error(
+        "This preview is running in frontend-only mode (no live API connected). Try /demo for the interactive workspace.",
+      );
+    }
     const session = await registerUser(values);
     setUser(session.user);
     setStatus("authenticated");

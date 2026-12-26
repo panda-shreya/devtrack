@@ -13,6 +13,7 @@ import {
   LayoutGrid,
   Plus,
   Rocket,
+  Search,
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
@@ -300,6 +301,8 @@ export function InteractiveDemoView() {
   // Interactive Kanban sandbox state
   const [kanbanIssues, setKanbanIssues] = useState<KanbanIssue[]>(() => [...INITIAL_KANBAN_ISSUES]);
   const [quickTitle, setQuickTitle] = useState("");
+  const [kanbanSearch, setKanbanSearch] = useState("");
+  const [priorityFilter, setPriorityFilter] = useState<IssuePriority | "ALL">("ALL");
 
   // Interactive AI triage sandbox state
   const [bugPrompt, setBugPrompt] = useState(
@@ -360,7 +363,32 @@ export function InteractiveDemoView() {
     const lower = bugPrompt.toLowerCase();
     const isAuth = /auth|jwt|login|token|session/.test(lower);
     const isUpload = /upload|image|avatar|5mb|file|multer/.test(lower);
-    const isDb = /sql|postgres|query|prisma|index|timeout/.test(lower);
+    const isWebhookApi = /webhook|payment|billing|retry|stripe|endpoint|rate limit/.test(lower);
+    const isDb = /sql|postgres|query|prisma|index/.test(lower);
+    const isLatency = /timeout|slow|latency|stall|30s|storm/.test(lower);
+
+    const category = isAuth
+      ? "AUTHENTICATION"
+      : isWebhookApi
+        ? "API"
+        : isDb
+          ? "DATABASE"
+          : isLatency
+            ? "PERFORMANCE"
+            : "BACKEND";
+
+    const isCritical = isAuth || /500|crash|outage|payment|storm|data loss/.test(lower);
+    const primaryReason = isWebhookApi
+      ? "Detected webhook retry / external API reliability keywords in the report."
+      : isAuth
+        ? "Identified authentication session / token rotation race condition."
+        : isUpload
+          ? "Identified multipart upload size boundary or payload handling issue."
+          : isDb
+            ? "Identified database query / index execution bottleneck."
+            : isLatency
+              ? "Detected latency / timeout degradation affecting request completion."
+              : "Extracted failure symptoms and component scope from description text.";
 
     setAddedToBoardBanner(null);
     setParsedDraft({
@@ -368,21 +396,23 @@ export function InteractiveDemoView() {
         ? "Resolve concurrent JWT refresh token rotation failure"
         : isUpload
           ? "Handle oversized multipart avatar uploads gracefully"
-          : isDb
-            ? "Optimize filtered issue lookup with composite index"
-            : bugPrompt.trim().slice(0, 72) || "Investigate reported engineering defect",
-      category: isAuth ? "AUTHENTICATION" : isDb ? "DATABASE" : "BACKEND",
-      priority: isAuth || /500|crash|outage/.test(lower) ? "URGENT" : "HIGH",
-      severity: isAuth || /500|crash|outage/.test(lower) ? "CRITICAL" : "HIGH",
+          : isWebhookApi
+            ? "Add bounded backoff and idempotency for timing-out webhook retries"
+            : isDb
+              ? "Optimize filtered issue lookup with composite index"
+              : bugPrompt.trim().slice(0, 72) || "Investigate reported engineering defect",
+      category,
+      priority: isCritical ? "URGENT" : "HIGH",
+      severity: isCritical ? "CRITICAL" : "HIGH",
       duplicateNote: isAuth
-        ? "Semantic similarity 0.89 with API-089 (pgvector)"
+        ? "Semantic similarity 0.89 with API-089 (possible duplicate)"
         : isUpload
           ? "Semantic similarity 0.82 with DEV-106 (attachment middleware)"
           : "No close duplicate above 0.72 similarity threshold",
       reasons: [
-        "Detected HTTP 500 / production reliability impact from report keywords.",
-        "Matched against existing workspace backlog vectors before saving.",
-        "Human approval required before persisting into Kanban backlog.",
+        primaryReason,
+        "Compared description against existing workspace backlog before saving.",
+        "Human review required prior to adding into the sprint Kanban board.",
       ],
     });
   };
@@ -530,18 +560,18 @@ export function InteractiveDemoView() {
               <IssueDistributionCard data={snapshot.distribution} />
             </div>
             <div className="xl:col-span-1">
-              <HealthScoreCard score={snapshot.healthScore} />
+              <HealthScoreCard score={snapshot.healthScore} href="/demo?tab=analytics" />
             </div>
 
             <div className="md:col-span-2 xl:col-span-2">
               <WorkloadChartCard data={snapshot.workload} />
             </div>
             <div className="md:col-span-2 xl:col-span-2">
-              <ProjectProgressCard projects={snapshot.projects} />
+              <ProjectProgressCard projects={snapshot.projects} href="/demo?tab=kanban" />
             </div>
 
             <div className="md:col-span-2 xl:col-span-2">
-              <DeadlinesCard items={snapshot.deadlines} />
+              <DeadlinesCard items={snapshot.deadlines} href="/demo?tab=kanban" />
             </div>
             <div className="md:col-span-2 xl:col-span-2">
               <ActivityFeedCard items={snapshot.recentActivity} />
@@ -552,32 +582,77 @@ export function InteractiveDemoView() {
         {/* Tab 2: Interactive Kanban Board */}
         {tab === "kanban" ? (
           <div className="space-y-4">
-            <Card className="flex flex-wrap items-center justify-between gap-3 p-4">
-              <div className="flex flex-1 items-center gap-2">
-                <input
-                  type="text"
-                  value={quickTitle}
-                  onChange={(e) => setQuickTitle(e.target.value)}
-                  placeholder="Add a sandbox task to To do..."
-                  className="h-9 max-w-md flex-1 rounded-xl border border-border-subtle bg-sidebar px-3 text-xs text-txt-primary placeholder:text-txt-muted focus:border-border-focus focus:outline-none"
-                />
-                <Button
-                  variant="primary"
-                  size="sm"
-                  leftIcon={<Plus className="h-3.5 w-3.5" />}
-                  onClick={addSandboxTask}
-                >
-                  Add Demo Task
-                </Button>
+            <Card className="space-y-3 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-1 items-center gap-2">
+                  <input
+                    type="text"
+                    value={quickTitle}
+                    onChange={(e) => setQuickTitle(e.target.value)}
+                    placeholder="Add a sandbox task to To do..."
+                    className="h-9 max-w-md flex-1 rounded-xl border border-border-subtle bg-sidebar px-3 text-xs text-txt-primary placeholder:text-txt-muted focus:border-border-focus focus:outline-none"
+                  />
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    leftIcon={<Plus className="h-3.5 w-3.5" />}
+                    onClick={addSandboxTask}
+                  >
+                    Add Demo Task
+                  </Button>
+                </div>
+                <span className="text-xs text-txt-muted">
+                  Use &larr; / &rarr; controls on cards to transition statuses
+                </span>
               </div>
-              <span className="text-xs text-txt-muted">
-                Use &larr; / &rarr; controls on cards to transition statuses
-              </span>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-3">
+                <div className="relative min-w-[220px] max-w-sm flex-1">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-txt-muted" />
+                  <input
+                    type="search"
+                    value={kanbanSearch}
+                    onChange={(e) => setKanbanSearch(e.target.value)}
+                    placeholder="Search demo cards by key or title..."
+                    aria-label="Search sandbox Kanban cards"
+                    className="h-8 w-full rounded-full border border-border-subtle bg-sidebar pl-8 pr-3 text-xs text-txt-primary placeholder:text-txt-muted focus:border-border-focus focus:outline-none"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(["ALL", "URGENT", "HIGH", "MEDIUM", "LOW"] as const).map((level) => (
+                    <button
+                      key={level}
+                      type="button"
+                      onClick={() => setPriorityFilter(level)}
+                      className={`rounded-full border px-2.5 py-1 font-mono text-[10px] transition-colors ${
+                        priorityFilter === level
+                          ? "border-white bg-white font-semibold text-black"
+                          : "border-border-subtle bg-sidebar text-txt-secondary hover:border-border-strong hover:text-txt-primary"
+                      }`}
+                    >
+                      {level}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </Card>
 
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
               {KANBAN_COLUMNS.map((col) => {
-                const colIssues = kanbanIssues.filter((i) => i.status === col.id);
+                const normalizedSearch = kanbanSearch.trim().toLowerCase();
+                const colIssues = kanbanIssues.filter((i) => {
+                  if (i.status !== col.id) return false;
+                  if (priorityFilter !== "ALL" && i.priority !== priorityFilter) return false;
+                  if (
+                    normalizedSearch &&
+                    !i.title.toLowerCase().includes(normalizedSearch) &&
+                    !i.key.toLowerCase().includes(normalizedSearch)
+                  ) {
+                    return false;
+                  }
+                  return true;
+                });
                 const colIdx = STATUS_ORDER.indexOf(col.id);
 
                 return (

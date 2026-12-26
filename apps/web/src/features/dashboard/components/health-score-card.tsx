@@ -2,12 +2,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { IconCircleLink } from "@/components/ui/icon-circle-button";
 import { RadialGauge } from "@/components/ui/radial-gauge";
 
-export function HealthScoreCard({ score }: { score: number }) {
+export function HealthScoreCard({ score, href = "/analytics" }: { score: number; href?: string }) {
   return (
     <Card className="flex h-full flex-col justify-between">
       <CardHeader className="items-center pb-0">
         <CardTitle>Delivery Health Score</CardTitle>
-        <IconCircleLink href="/analytics" label="View analytics details" />
+        <IconCircleLink href={href} label="View analytics details" />
       </CardHeader>
 
       <CardContent className="flex flex-1 flex-col items-center justify-center pt-1">

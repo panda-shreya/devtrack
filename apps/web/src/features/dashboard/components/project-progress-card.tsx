@@ -28,7 +28,13 @@ const HEALTH_META: Record<
   },
 };
 
-export function ProjectProgressCard({ projects }: { projects: readonly ProjectProgressItem[] }) {
+export function ProjectProgressCard({
+  projects,
+  href = "/projects",
+}: {
+  projects: readonly ProjectProgressItem[];
+  href?: string;
+}) {
   return (
     <Card className="flex h-full flex-col">
       <CardHeader className="items-center pb-3">
@@ -36,7 +42,7 @@ export function ProjectProgressCard({ projects }: { projects: readonly ProjectPr
           <CardTitle>Project Portfolio</CardTitle>
           <CardDescription>Milestone completion and target deadlines</CardDescription>
         </div>
-        <IconCircleLink href="/projects" label="Open Kanban board" />
+        <IconCircleLink href={href} label="Open Kanban board" />
       </CardHeader>
 
       <CardContent className="flex-1 overflow-x-auto px-0 pb-2">

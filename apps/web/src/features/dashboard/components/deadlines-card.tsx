@@ -5,7 +5,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { IconCircleLink } from "@/components/ui/icon-circle-button";
 import type { DeadlineItem } from "../types";
 
-export function DeadlinesCard({ items }: { items: readonly DeadlineItem[] }) {
+export function DeadlinesCard({
+  items,
+  href = "/issues",
+}: {
+  items: readonly DeadlineItem[];
+  href?: string;
+}) {
   return (
     <Card className="flex h-full flex-col">
       <CardHeader className="items-center pb-3">
@@ -13,14 +19,14 @@ export function DeadlinesCard({ items }: { items: readonly DeadlineItem[] }) {
           <CardTitle>Attention Queue</CardTitle>
           <CardDescription>Overdue and near-term deadlines</CardDescription>
         </div>
-        <IconCircleLink href="/issues" label="View all issues" />
+        <IconCircleLink href={href} label="View all issues" />
       </CardHeader>
 
       <CardContent className="flex-1 space-y-2">
         {items.map((item) => (
           <Link
             key={item.id}
-            href="/issues"
+            href={href}
             className="group flex items-center justify-between gap-3 rounded-inner border border-border-subtle bg-elevated/60 px-3.5 py-2.5 transition-colors hover:border-border-strong hover:bg-elevated"
           >
             <div className="min-w-0 space-y-1">

@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { getApiErrorMessage } from "@/lib/api-client";
+import { getApiErrorMessage, isBackendConfigured } from "@/lib/api-client";
 import { loginFormSchema, type LoginFormValues } from "@/lib/schemas";
 import { useAuth } from "@/providers/app-providers";
 
@@ -17,6 +17,11 @@ export default function LoginPage() {
   const { status, login } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [backendReady, setBackendReady] = useState(true);
+
+  useEffect(() => {
+    setBackendReady(isBackendConfigured());
+  }, []);
 
   const {
     register,
@@ -56,6 +61,19 @@ export default function LoginPage() {
           Access your engineering workspaces, Kanban boards, and issue pipelines.
         </p>
       </div>
+
+      {!backendReady ? (
+        <div
+          role="status"
+          className="rounded-xl border border-border-strong bg-sidebar px-3.5 py-2.5 text-xs text-txt-secondary"
+        >
+          Frontend preview mode: no live backend API is connected yet.{" "}
+          <Link href="/demo" className="font-medium text-txt-primary underline">
+            Open Interactive Demo
+          </Link>{" "}
+          to test every DevTrack feature without signing in.
+        </div>
+      ) : null}
 
       {serverError ? (
         <div

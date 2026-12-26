@@ -82,6 +82,25 @@ export function WorkloadDistributionCard({
           />
         ) : (
           <>
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-txt-secondary">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-[#52525b]" />
+                Backlog / Todo
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-[var(--status-progress)]" />
+                In Progress
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-[var(--status-review)]" />
+                In Review
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-[var(--status-done)]" />
+                Completed
+              </span>
+            </div>
+
             <div className="h-52 w-full">
               {!mounted ? (
                 <Skeleton className="h-full w-full" />
@@ -128,18 +147,21 @@ export function WorkloadDistributionCard({
                       name="Backlog / Todo"
                       stackId="load"
                       fill="#52525b"
+                      isAnimationActive={false}
                     />
                     <Bar
                       dataKey="inProgress"
                       name="In Progress"
                       stackId="load"
                       fill="var(--status-progress)"
+                      isAnimationActive={false}
                     />
                     <Bar
                       dataKey="inReview"
                       name="In Review"
                       stackId="load"
                       fill="var(--status-review)"
+                      isAnimationActive={false}
                     />
                     <Bar
                       dataKey="completed"
@@ -147,6 +169,7 @@ export function WorkloadDistributionCard({
                       stackId="load"
                       fill="var(--status-done)"
                       radius={[0, 6, 6, 0]}
+                      isAnimationActive={false}
                     />
                   </BarChart>
                 </ResponsiveContainer>

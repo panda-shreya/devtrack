@@ -41,9 +41,7 @@ export function CompletionTrendsCard({
             Created vs completed issues over {range} ({totalCreated} created, {totalCompleted}{" "}
             completed,{" "}
             <span
-              className={
-                netDelta >= 0 ? "font-medium text-status-done" : "font-medium text-status-urgent"
-              }
+              className={netDelta >= 0 ? "font-medium text-status-done" : "font-medium text-danger"}
             >
               {netDelta >= 0 ? `+${netDelta}` : netDelta} net burn
             </span>

@@ -71,30 +71,27 @@ export function ArchitectureStackVisual({
         <span className="font-mono text-[10px] text-txt-muted">Click layer to inspect</span>
       </div>
 
-      {/* Isometric 3D Stacked Plane Viewport */}
-      <div
-        className="relative my-6 flex h-[280px] items-center justify-center overflow-hidden"
-        style={{ perspective: "1000px" }}
-      >
+      {/* Interactive Layered Staircase Stack (unobstructed clickable bands) */}
+      <div className="relative my-5 flex h-[310px] items-center justify-center overflow-hidden">
         <svg
           aria-hidden="true"
-          viewBox="0 0 40 260"
-          className="pointer-events-none absolute inset-y-0 left-1/2 h-full w-10 -translate-x-1/2 opacity-70"
+          viewBox="0 0 40 280"
+          className="pointer-events-none absolute inset-y-0 left-7 h-full w-10 opacity-70"
         >
           <line
             x1="20"
-            y1="26"
+            y1="24"
             x2="20"
-            y2="236"
+            y2="256"
             stroke="#333333"
             strokeWidth="1.5"
             strokeDasharray="4 4"
           />
           <line
             x1="20"
-            y1="26"
+            y1="24"
             x2="20"
-            y2="236"
+            y2="256"
             stroke="#8b7cf6"
             strokeWidth="1.5"
             strokeDasharray="6 22"
@@ -103,23 +100,11 @@ export function ArchitectureStackVisual({
         </svg>
 
         <div
-          className="relative h-[220px] w-[220px]"
-          style={{
-            transformStyle: "preserve-3d",
-            transform: "rotateX(56deg) rotateZ(-32deg)",
-          }}
+          className="relative flex w-full max-w-[330px] flex-col gap-2.5 pl-6"
+          style={{ perspective: "960px" }}
         >
-          {ARCHITECTURE_LAYERS.map((layer, index) => {
+          {ARCHITECTURE_LAYERS.map((layer) => {
             const isSelected = layer.id === activeLayerId;
-            const baseZ = (ARCHITECTURE_LAYERS.length - 1 - index) * 44 - 66;
-            const spreadOffset =
-              activeIndex !== -1 && index < activeIndex
-                ? 14
-                : activeIndex !== -1 && index > activeIndex
-                  ? -10
-                  : 0;
-            const selectedLift = isSelected ? 10 : 0;
-            const zPos = baseZ + spreadOffset + selectedLift;
 
             return (
               <button
@@ -128,33 +113,36 @@ export function ArchitectureStackVisual({
                 onClick={() => onSelectLayer(layer.id)}
                 onMouseEnter={() => onSelectLayer(layer.id)}
                 style={{
-                  transform: `translateZ(${zPos}px)`,
+                  transform: isSelected
+                    ? "rotateX(12deg) rotateY(-8deg) translateX(10px) scale(1.02)"
+                    : "rotateX(14deg) rotateY(-10deg)",
                   transition:
-                    "transform 420ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, background-color 240ms ease",
+                    "transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, background-color 220ms ease",
                 }}
-                className={`absolute inset-0 flex flex-col justify-between rounded-[18px] border p-4 text-left ${
+                className={`relative flex items-center justify-between rounded-[14px] border px-4 py-3 text-left ${
                   isSelected
-                    ? "border-accent-hover bg-[#16161b]/95 shadow-[0_14px_30px_rgba(139,124,246,0.18)]"
-                    : "border-border-strong bg-[#101010]/90 hover:border-white/40"
+                    ? "z-10 border-accent-hover bg-[#16161b] shadow-[0_10px_24px_rgba(139,124,246,0.18)]"
+                    : "border-border-strong bg-[#101010] hover:border-white/40"
                 }`}
               >
-                <div className="flex items-center justify-between font-mono text-[10px]">
-                  <span className={isSelected ? "text-accent-hover" : "text-txt-muted"}>
-                    {layer.step}
-                  </span>
+                <div className="min-w-0 pr-2">
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[9px] ${
-                      isSelected ? "bg-accent-soft text-accent-hover" : "bg-elevated text-txt-muted"
+                    className={`block font-mono text-[9px] ${
+                      isSelected ? "text-accent-hover" : "text-txt-muted"
                     }`}
                   >
-                    {layer.protocol.split("·")[0]?.trim()}
+                    {layer.step}
                   </span>
+                  <p className="truncate text-xs font-semibold text-txt-primary">{layer.title}</p>
                 </div>
 
-                <div>
-                  <p className="text-xs font-semibold text-txt-primary">{layer.title}</p>
-                  <p className="mt-0.5 font-mono text-[9px] text-txt-muted">{layer.protocol}</p>
-                </div>
+                <span
+                  className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[9px] ${
+                    isSelected ? "bg-accent-soft text-accent-hover" : "bg-elevated text-txt-muted"
+                  }`}
+                >
+                  {layer.protocol.split("·")[0]?.trim()}
+                </span>
               </button>
             );
           })}
