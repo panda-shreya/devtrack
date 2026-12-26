@@ -12,6 +12,7 @@ const envSchema = z
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
     PORT: z.coerce.number().int().min(1).max(65535).default(4000),
     TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(1),
+    ENABLE_EMBEDDED_WORKER: z.enum(["true", "false"]).default("false"),
     CORS_ORIGIN: z.string().min(1).default("http://localhost:3000"),
     LOG_LEVEL: z.enum(["debug", "info", "warn", "error", "silent"]).optional(),
     REQUEST_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(30000),
